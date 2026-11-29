@@ -39,4 +39,6 @@ public interface DishMapper {
     List<DishVO> getByCategoryId(Integer id);
 
     List<Dish> list(Dish dish);
+    @Select("select count(0) from dish where status =#{enable}")
+    Integer getDishByStatus(Integer enable);
 }
